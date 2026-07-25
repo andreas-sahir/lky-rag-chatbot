@@ -1,0 +1,299 @@
+{
+  "name": "Lee Kuan Yew Agentic RAG",
+  "description": "Agentic RAG workflow for Lee Kuan Yew material using Flowise.",
+  "nodes": [
+    {
+      "width": 300,
+      "height": 420,
+      "id": "recursiveCharacterTextSplitter_1",
+      "position": {
+        "x": 180,
+        "y": 140
+      },
+      "type": "customNode",
+      "data": {
+        "id": "recursiveCharacterTextSplitter_1",
+        "label": "Recursive Character Text Splitter",
+        "name": "recursiveCharacterTextSplitter",
+        "type": "RecursiveCharacterTextSplitter",
+        "baseClasses": [
+          "RecursiveCharacterTextSplitter",
+          "TextSplitter"
+        ],
+        "category": "Text Splitters",
+        "description": "Split documents recursively for retrieval.",
+        "inputParams": [
+          {
+            "label": "Chunk Size",
+            "name": "chunkSize",
+            "type": "number",
+            "id": "recursiveCharacterTextSplitter_1-input-chunkSize-number"
+          },
+          {
+            "label": "Chunk Overlap",
+            "name": "chunkOverlap",
+            "type": "number",
+            "id": "recursiveCharacterTextSplitter_1-input-chunkOverlap-number"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "chunkSize": 800,
+          "chunkOverlap": 150
+        },
+        "outputAnchors": [
+          {
+            "id": "recursiveCharacterTextSplitter_1-output-recursiveCharacterTextSplitter-RecursiveCharacterTextSplitter|TextSplitter",
+            "name": "recursiveCharacterTextSplitter",
+            "label": "RecursiveCharacterTextSplitter",
+            "type": "RecursiveCharacterTextSplitter | TextSplitter"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 180,
+        "y": 140
+      },
+      "dragging": false
+    },
+    {
+      "width": 300,
+      "height": 420,
+      "id": "openAIEmbeddings_0",
+      "position": {
+        "x": 520,
+        "y": 140
+      },
+      "type": "customNode",
+      "data": {
+        "id": "openAIEmbeddings_0",
+        "label": "OpenAI Embeddings",
+        "name": "openAIEmbeddings",
+        "type": "OpenAIEmbeddings",
+        "baseClasses": [
+          "OpenAIEmbeddings",
+          "Embeddings"
+        ],
+        "category": "Embeddings",
+        "description": "Generate embeddings using OpenAI.",
+        "inputParams": [
+          {
+            "label": "Model Name",
+            "name": "modelName",
+            "type": "string",
+            "id": "openAIEmbeddings_0-input-modelName-string"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "modelName": "text-embedding-3-small"
+        },
+        "outputAnchors": [
+          {
+            "id": "openAIEmbeddings_0-output-openAIEmbeddings-OpenAIEmbeddings|Embeddings",
+            "name": "openAIEmbeddings",
+            "label": "OpenAIEmbeddings",
+            "type": "OpenAIEmbeddings | Embeddings"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 520,
+        "y": 140
+      },
+      "dragging": false
+    },
+    {
+      "width": 300,
+      "height": 420,
+      "id": "pinecone_0",
+      "position": {
+        "x": 860,
+        "y": 140
+      },
+      "type": "customNode",
+      "data": {
+        "id": "pinecone_0",
+        "label": "Pinecone",
+        "name": "pinecone",
+        "type": "Pinecone",
+        "baseClasses": [
+          "Pinecone",
+          "VectorStore"
+        ],
+        "category": "Vector Stores",
+        "description": "Store and retrieve embeddings in Pinecone.",
+        "inputParams": [
+          {
+            "label": "Pinecone Environment",
+            "name": "pineconeEnv",
+            "type": "string",
+            "id": "pinecone_0-input-pineconeEnv-string"
+          },
+          {
+            "label": "Pinecone Index",
+            "name": "pineconeIndex",
+            "type": "string",
+            "id": "pinecone_0-input-pineconeIndex-string"
+          },
+          {
+            "label": "Pinecone Namespace",
+            "name": "pineconeNamespace",
+            "type": "string",
+            "id": "pinecone_0-input-pineconeNamespace-string"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "pineconeEnv": "gcp-starter",
+          "pineconeIndex": "flowise-index",
+          "pineconeNamespace": "lky-corpus"
+        },
+        "outputAnchors": [
+          {
+            "id": "pinecone_0-output-pinecone-Pinecone|VectorStore",
+            "name": "pinecone",
+            "label": "Pinecone",
+            "type": "Pinecone | VectorStore"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 860,
+        "y": 140
+      },
+      "dragging": false
+    },
+    {
+      "width": 300,
+      "height": 420,
+      "id": "chatOpenAI_0",
+      "position": {
+        "x": 520,
+        "y": 420
+      },
+      "type": "customNode",
+      "data": {
+        "id": "chatOpenAI_0",
+        "label": "ChatOpenAI",
+        "name": "chatOpenAI",
+        "type": "ChatOpenAI",
+        "baseClasses": [
+          "ChatOpenAI",
+          "BaseChatModel"
+        ],
+        "category": "Models",
+        "description": "Use OpenAI as the chat model.",
+        "inputParams": [
+          {
+            "label": "Model Name",
+            "name": "modelName",
+            "type": "string",
+            "id": "chatOpenAI_0-input-modelName-string"
+          },
+          {
+            "label": "Temperature",
+            "name": "temperature",
+            "type": "number",
+            "id": "chatOpenAI_0-input-temperature-number"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "modelName": "gpt-4o-mini",
+          "temperature": 0.2
+        },
+        "outputAnchors": [
+          {
+            "id": "chatOpenAI_0-output-chatOpenAI-ChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable",
+            "name": "chatOpenAI",
+            "label": "ChatOpenAI",
+            "type": "ChatOpenAI | BaseChatModel | BaseLanguageModel | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 520,
+        "y": 420
+      },
+      "dragging": false
+    },
+    {
+      "width": 300,
+      "height": 480,
+      "id": "conversationalRetrievalQAChain_0",
+      "position": {
+        "x": 1160,
+        "y": 320
+      },
+      "type": "customNode",
+      "data": {
+        "id": "conversationalRetrievalQAChain_0",
+        "label": "Conversational Retrieval QA Chain",
+        "name": "conversationalRetrievalQAChain",
+        "type": "ConversationalRetrievalQAChain",
+        "baseClasses": [
+          "ConversationalRetrievalQAChain",
+          "BaseChain",
+          "Runnable"
+        ],
+        "category": "Chains",
+        "description": "Use retrieval augmentation with conversational memory.",
+        "inputParams": [
+          {
+            "label": "System Message",
+            "name": "systemMessage",
+            "type": "string",
+            "id": "conversationalRetrievalQAChain_0-input-systemMessage-string"
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Chat Model",
+            "name": "model",
+            "type": "BaseChatModel",
+            "id": "conversationalRetrievalQAChain_0-input-model-BaseChatModel"
+          },
+          {
+            "label": "Vector Store Retriever",
+            "name": "vectorStoreRetriever",
+            "type": "BaseRetriever",
+            "id": "conversationalRetrievalQAChain_0-input-vectorStoreRetriever-BaseRetriever"
+          }
+        ],
+        "inputs": {
+          "systemMessage": "Refer to system_prompt.txt for the Lee Kuan Yew persona guidelines."
+        },
+        "outputAnchors": [
+          {
+            "id": "conversationalRetrievalQAChain_0-output-conversationalRetrievalQAChain-ConversationalRetrievalQAChain|BaseChain|Runnable",
+            "name": "conversationalRetrievalQAChain",
+            "label": "ConversationalRetrievalQAChain",
+            "type": "ConversationalRetrievalQAChain | BaseChain | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "selected": false,
+      "positionAbsolute": {
+        "x": 1160,
+        "y": 320
+      },
+      "dragging": false
+    }
+  ],
+  "connections": []
+}

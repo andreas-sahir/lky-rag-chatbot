@@ -1,0 +1,11 @@
+services:
+  flowise:
+    image: flowiseai/flowise
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    volumes:
+      - flowise_data:/root/.flowise
+volumes:
+  flowise_data:
